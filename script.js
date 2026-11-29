@@ -71,8 +71,7 @@ var ADDONS = [
 
 // Knapper med data-topic="…" i prissektionen sætter emnet i formularen (og udfylder beskeden, hvis den er tom).
 var TOPICS = {
-  hjemmeside:     { subject: 'hjemmeside',     text: '' },
-  logoanimation:  { subject: 'logoanimation',  text: 'Logoanimation: Jeg vil gerne have et tilbud på en animation af mit logo.' }
+  hjemmeside:     { subject: 'hjemmeside',     text: '' }
 };
 
 /* ---------- Tegnefunktioner ---------- */
@@ -646,30 +645,6 @@ var PHONES = {
 })();
 
 
-/* Logoanimation: afspil når kortet ses, ved hover og ved klik på "Afspil igen" */
-(function () {
-  var lm = document.querySelector('.lm');
-  if (!lm) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var btn = lm.querySelector('.lm-replay');
-  if (reduce) { if (btn) btn.hidden = true; return; }
-  function play() {
-    lm.classList.remove('is-playing');
-    void lm.offsetWidth;
-    lm.classList.add('is-playing');
-  }
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { play(); io.disconnect(); } });
-    }, { threshold: 0.5 });
-    io.observe(lm);
-  }
-  var card = lm.closest('.offer-mini');
-  if (card && window.matchMedia('(hover: hover)').matches) {
-    card.addEventListener('mouseenter', play);
-  }
-  if (btn) btn.addEventListener('click', play);
-})();
 
 
 /* Logo-intro i headeren */
